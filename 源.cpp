@@ -1,40 +1,35 @@
-#include<iostream>
-#include<vector>
-#include<algorithm>
-#include<string>
-#include<cctype>
+#include<bits/stdc++.h>
 using namespace std;
 
+int isPrime(int a) {
+    if (a == 0||a==1) { return 1; }
+    if (a == 2) { return 0; }
+    for (int i = 2;i < a / i + 1;i++) {
+        if (a % i == 0) { return 1; }
+    }
+    return 0;
+}
+
 int main() {
-	ios::sync_with_stdio(false);
-	cin.tie(nullptr);
-	int N = 0;
-	string line, all;
-	getline(cin, all);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-	for (int i = 0;i < (int)all.size();i++) {
-		if (all[i] != '-') { line += all[i]; }
-	}
+    int maxn = 0, minn = 100;
+    string word;
+    cin >> word;
+    vector<int> cnt(26, 0);
 
-	for (int i = 0;i < (int)line.size() - 1;i++) {
-		N += ((int)(line[i] - '0')) * (i + 1);
-	}
+    for (int i = 0;i < (int)word.size();i++) {
+        cnt[word[i] - 'a'] += 1;
+    }
 
-	int n = N % 11;
-	char m;
-	if (n == 10) {
-		m = 'X';
-	}
-	else {
-		m = '0' + n;
-	}
+    for (int i = 0;i < 26;i++) {
+        if (cnt[i] > maxn) { maxn = cnt[i]; }
+        if (cnt[i] != 0 && cnt[i] < minn) { minn = cnt[i]; }
+    }
 
-	if (m == line[(int)line.size() - 1]) {
-		cout << "Right";
-	}
-	else {
-		cout << line[0] << '-' << line[1] << line[2] << line[3] << '-' << line[4] << line[5] << line[6] << line[7] <<line[8]<< '-' << m;
-	}
+    if (isPrime(maxn - minn) == 0) { cout << "Lucky Word" << "\n" << maxn - minn; }
+    else { cout << "No Answer" << "\n" << 0; }
 
-	return 0;
+    return 0;
 }
